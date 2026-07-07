@@ -1,0 +1,91 @@
+<mat-toolbar color="primary" class="topbar">
+  <div class="brand-block">
+    <img class="brand-logo" src="assets/logo.jpeg" alt="Prabodhaanam logo">
+    <div class="brand-copy">
+      <span class="brand-title">स्वयंसेवक विवरणिका</span>
+      <span class="brand-subtitle">चंद्रशेखर शाखा, महालक्ष्मी बस्ती</span>
+    </div>
+  </div>
+
+  <div class="nav-block">
+    <ng-container *ngIf="authService.user$ | async as user; else loggedOut">
+      <span class="user-chip desktop-only">{{ user.email }}</span>
+      <nav class="nav-links desktop-only" aria-label="Primary">
+        <a mat-button routerLink="/members">Members</a>
+        <a mat-button routerLink="/dashboard">Dashboard</a>
+        <a mat-button routerLink="/gat-nayaks">Gat Nayaks</a>
+        <a mat-button routerLink="/members/new" *ngIf="isAdmin$ | async">Add Member</a>
+      </nav>
+      <button
+        mat-icon-button
+        class="mobile-menu-button"
+        [matMenuTriggerFor]="authMenu"
+        aria-label="Open navigation menu">
+        <mat-icon>menu</mat-icon>
+      </button>
+      <button mat-stroked-button class="desktop-only" (click)="logout()">Logout</button>
+    </ng-container>
+
+    <ng-template #loggedOut>
+      <nav class="nav-links desktop-only" aria-label="Primary">
+        <a mat-button routerLink="/members">Members</a>
+        <a mat-button routerLink="/dashboard">Dashboard</a>
+      </nav>
+      <a mat-stroked-button class="desktop-only" routerLink="/login">Admin Login</a>
+      <button
+        mat-icon-button
+        class="mobile-menu-button"
+        [matMenuTriggerFor]="guestMenu"
+        aria-label="Open navigation menu">
+        <mat-icon>menu</mat-icon>
+      </button>
+    </ng-template>
+  </div>
+</mat-toolbar>
+
+<mat-menu #authMenu="matMenu">
+  <span class="menu-user" mat-menu-item disabled>{{ (authService.user$ | async)?.email }}</span>
+  <a mat-menu-item routerLink="/members">
+    <mat-icon>people</mat-icon>
+    <span>Members</span>
+  </a>
+  <a mat-menu-item routerLink="/dashboard">
+    <mat-icon>dashboard</mat-icon>
+    <span>Dashboard</span>
+  </a>
+  <a mat-menu-item routerLink="/gat-nayaks">
+    <mat-icon>badge</mat-icon>
+    <span>Gat Nayaks</span>
+  </a>
+  <a mat-menu-item routerLink="/members/new" *ngIf="isAdmin$ | async">
+    <mat-icon>person_add</mat-icon>
+    <span>Add Member</span>
+  </a>
+  <button mat-menu-item (click)="logout()">
+    <mat-icon>logout</mat-icon>
+    <span>Logout</span>
+  </button>
+</mat-menu>
+
+<mat-menu #guestMenu="matMenu">
+  <a mat-menu-item routerLink="/members">
+    <mat-icon>people</mat-icon>
+    <span>Members</span>
+  </a>
+  <a mat-menu-item routerLink="/dashboard">
+    <mat-icon>dashboard</mat-icon>
+    <span>Dashboard</span>
+  </a>
+  <a mat-menu-item routerLink="/gat-nayaks">
+    <mat-icon>badge</mat-icon>
+    <span>Gat Nayaks</span>
+  </a>
+  <a mat-menu-item routerLink="/login">
+    <mat-icon>login</mat-icon>
+    <span>Admin Login</span>
+  </a>
+</mat-menu>
+
+<main class="app-shell">
+  <router-outlet />
+</main>

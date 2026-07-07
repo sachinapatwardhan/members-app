@@ -1,0 +1,28 @@
+<section class="surface-card chart-card">
+  <div class="chart-header">
+    <div>
+      <p class="chart-eyebrow">{{ title }}</p>
+      <h2>{{ subtitle }}</h2>
+    </div>
+  </div>
+
+  <div class="chart-empty" *ngIf="!items.length">
+    <p>No data available yet.</p>
+  </div>
+
+  <div class="chart-rows" *ngIf="items.length">
+    <div class="chart-row" *ngFor="let item of items">
+      <div class="row-label">
+        <span class="label-text">{{ item.label }}</span>
+        <span class="label-count">{{ item.count }}</span>
+      </div>
+      <div class="row-track">
+        <div
+          class="row-fill"
+          [style.width.%]="(item.count / maxCount) * 100"
+          [style.background]="accent"
+        ></div>
+      </div>
+    </div>
+  </div>
+</section>

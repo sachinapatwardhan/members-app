@@ -1,0 +1,75 @@
+.dashboard-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-card {
+  padding: 1.25rem 1.35rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--app-primary);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.6rem, 3vw, 2.5rem);
+}
+
+.lead {
+  margin: 0.5rem 0 0;
+  color: var(--app-muted);
+  max-width: 70ch;
+  font-size: 0.95rem;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.kpi {
+  padding: 0.85rem 0.95rem;
+  border-radius: 14px;
+  background: var(--app-primary-soft);
+  display: grid;
+  gap: 0.25rem;
+}
+
+.kpi-label {
+  color: var(--app-muted);
+  font-size: 0.76rem;
+}
+
+.kpi strong {
+  font-size: 1.35rem;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.chart-span-2 {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .kpi-grid,
+  .charts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart-span-2 {
+    grid-column: auto;
+  }
+}

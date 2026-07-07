@@ -1,0 +1,85 @@
+<div class="page-shell form-layout">
+  <mat-card class="surface-card form-card">
+    <mat-card-header>
+      <mat-card-title>Add Member</mat-card-title>
+      <mat-card-subtitle>
+        Create a new Swayamsevak record. Only authenticated administrators can save changes.
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <form class="member-form" [formGroup]="form" (ngSubmit)="submit()">
+        <mat-form-field appearance="outline">
+          <mat-label>Full Name</mat-label>
+          <input matInput formControlName="fullName">
+          <mat-error *ngIf="form.controls.fullName.touched && form.controls.fullName.hasError('required')">
+            Full Name is required.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Contact Number</mat-label>
+          <input matInput formControlName="contactNo" maxlength="10" inputmode="numeric">
+          <mat-error *ngIf="form.controls.contactNo.touched && form.controls.contactNo.hasError('required')">
+            Contact Number is required.
+          </mat-error>
+          <mat-error *ngIf="form.controls.contactNo.touched && form.controls.contactNo.hasError('pattern')">
+            Contact Number must contain exactly 10 digits.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Basti / Location</mat-label>
+          <input matInput formControlName="basti">
+          <mat-error *ngIf="form.controls.basti.touched && form.controls.basti.hasError('required')">
+            Basti is required.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Occupation</mat-label>
+          <input matInput formControlName="occupation">
+          <mat-error *ngIf="form.controls.occupation.touched && form.controls.occupation.hasError('required')">
+            Occupation is required.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="description-field">
+          <mat-label>Description</mat-label>
+          <textarea
+            matInput
+            formControlName="description"
+            rows="5"
+            placeholder="Add detailed notes, background, responsibilities, or any important information">
+          </textarea>
+          <mat-hint>Optional. You can enter long text here.</mat-hint>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Gat Nayak Name</mat-label>
+          <mat-select formControlName="gatNayakName">
+            <mat-option value="">Select Gat Nayak</mat-option>
+            <mat-option *ngFor="let gatNayak of gatNayaks()" [value]="gatNayak.name">
+              {{ gatNayak.name }} - {{ gatNayak.basti }}
+            </mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.controls.gatNayakName.touched && form.controls.gatNayakName.hasError('required')">
+            Gat Nayak Name is required.
+          </mat-error>
+        </mat-form-field>
+
+        <mat-checkbox formControlName="havingUniform">Having Uniform</mat-checkbox>
+
+        <p class="error-message" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <div class="actions">
+          <a mat-button routerLink="/">Cancel</a>
+          <button mat-raised-button color="primary" type="submit" [disabled]="isSaving">
+            <mat-spinner *ngIf="isSaving" diameter="18"></mat-spinner>
+            <span *ngIf="!isSaving">Save Member</span>
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

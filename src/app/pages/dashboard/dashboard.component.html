@@ -1,0 +1,45 @@
+<div class="page-shell dashboard-shell">
+  <mat-card class="surface-card hero-card">
+    <div class="kpi-grid">
+      <div class="kpi">
+        <span class="kpi-label">Total Members</span>
+        <strong>{{ totalMembers() }}</strong>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Unique Bastis</span>
+        <strong>{{ uniqueBastis() }}</strong>
+      </div>
+      <div class="kpi">
+        <span class="kpi-label">Unique Gat Nayaks</span>
+        <strong>{{ uniqueGatNayaks() }}</strong>
+      </div>
+    </div>
+  </mat-card>
+
+  <section class="charts-grid">
+    <app-pie-chart
+      title="प्रत्येक बस्ती में स्वयंसेवकों की संख्या"
+      subtitle=""
+      [items]="bastiStats()"
+      centerLabel="Bastis"
+      legendPosition="bottom"
+      [palette]="bastiPalette"
+    />
+
+    <app-bar-list-chart
+      title="गटनायकवार स्वयंसेवक गणना"
+      subtitle=""
+      [items]="gatNayakStats()"
+      accent="#f59e0b"
+    />
+
+    <div class="chart-span-2">
+      <app-pie-chart
+        title="गणवेश है / गणवेश नहीं है"
+        subtitle=""
+        [items]="uniformStats()"
+        centerLabel="Members"
+      />
+    </div>
+  </section>
+</div>

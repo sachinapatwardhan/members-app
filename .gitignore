@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.angular/
+.firebase/
+coverage/
+*.log
+meri-basti-firebase-adminsdk-fbsvc-ab3b634f63.json

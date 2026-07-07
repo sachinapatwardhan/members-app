@@ -1,0 +1,277 @@
+.page-shell {
+  display: grid;
+  gap: 1rem;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.5rem;
+}
+
+.header-actions {
+  display: grid;
+  justify-items: end;
+  gap: 0.75rem;
+}
+
+.admin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: var(--app-primary-soft);
+  color: var(--app-primary-deep);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  color: var(--app-primary);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.lead {
+  margin: 0.6rem 0 0;
+  max-width: 70ch;
+  color: var(--app-muted);
+}
+
+.search-card,
+.table-card {
+  padding: 1rem 1.25rem;
+}
+
+.search-field {
+  width: 100%;
+}
+
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: var(--app-primary-soft);
+}
+
+.table-toolbar__left {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.table-toolbar__left span {
+  color: var(--app-muted);
+  font-size: 0.92rem;
+}
+
+.table-toolbar__right {
+  display: flex;
+  align-items: center;
+}
+
+.table-toolbar button,
+.header-actions button {
+  min-width: 140px;
+}
+
+.actions-cell {
+  display: flex;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.actions-cell button {
+  width: 40px;
+  height: 40px;
+}
+
+.table-wrap {
+  overflow: auto;
+}
+
+.mobile-only {
+  display: none;
+}
+
+.member-card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.member-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.member-card__eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--app-muted);
+}
+
+.member-card h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.member-card__details {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.member-card__details div {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.description-block {
+  grid-column: 1 / -1;
+}
+
+.member-card__details dt {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--app-muted);
+}
+
+.member-card__details dd {
+  margin: 0;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.member-card__actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.member-card__actions button {
+  width: 40px;
+  height: 40px;
+}
+
+.empty-card {
+  place-items: center;
+  text-align: center;
+  color: var(--app-muted);
+}
+
+table {
+  width: 100%;
+  min-width: 1080px;
+}
+
+.description-cell {
+  white-space: normal;
+  min-width: 220px;
+  max-width: 320px;
+}
+
+.loading-state,
+.error-state {
+  display: grid;
+  place-items: center;
+  gap: 0.75rem;
+  min-height: 240px;
+  color: var(--app-muted);
+  text-align: center;
+}
+
+.error-state mat-icon {
+  color: var(--app-error);
+}
+
+.no-data {
+  padding: 2rem;
+  text-align: center;
+  color: var(--app-muted);
+}
+
+.uniform-image {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex: 0 0 auto;
+}
+
+.member-card__header .uniform-image {
+  margin-top: 0.1rem;
+}
+
+th.mat-mdc-header-cell,
+td.mat-mdc-cell {
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .header-actions,
+  .table-toolbar {
+    width: 100%;
+  }
+
+  .header-actions {
+    justify-items: stretch;
+  }
+
+  .table-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .member-card__details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 0.85rem;
+  }
+
+  .uniform-image {
+    width: 30px;
+    height: 30px;
+  }
+
+  .member-card__actions {
+    justify-content: flex-start;
+  }
+
+  .search-card,
+  .table-card {
+    padding: 0.85rem;
+  }
+}

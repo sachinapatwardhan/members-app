@@ -1,0 +1,95 @@
+.chart-card {
+  padding: 0;
+  display: grid;
+  gap: 0;
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.chart-eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.7rem;
+  color: var(--app-primary);
+  font-weight: 700;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.2;
+}
+
+.chart-subtitle {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--app-muted);
+}
+
+.chart-empty {
+  min-height: 140px;
+  display: grid;
+  place-items: center;
+  color: var(--app-muted);
+}
+
+.chart-stage {
+  padding: 0;
+  overflow: hidden;
+}
+
+.bar-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.grid-lines line {
+  stroke: rgba(31, 41, 51, 0.08);
+  stroke-width: 1;
+  stroke-dasharray: 4 6;
+}
+
+.axis-line {
+  stroke: rgba(31, 41, 51, 0.18);
+  stroke-width: 1.15;
+}
+
+.bar {
+  filter: drop-shadow(0 8px 14px rgba(31, 41, 51, 0.12));
+}
+
+.axis-label {
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--app-text);
+  letter-spacing: 0.01em;
+}
+
+.count-label {
+  font-size: 11px;
+  font-weight: 800;
+  fill: var(--app-primary-deep);
+}
+
+@media (max-width: 900px) {
+  .chart-card {
+    padding: 0;
+  }
+
+  .axis-label {
+    font-size: 10px;
+  }
+
+  .count-label {
+    font-size: 10px;
+  }
+}

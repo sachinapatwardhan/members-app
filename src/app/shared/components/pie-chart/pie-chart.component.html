@@ -1,0 +1,37 @@
+<section class="surface-card chart-card">
+  <div class="chart-header">
+    <div>
+      <p class="chart-eyebrow">{{ title }}</p>
+      <h2>{{ subtitle }}</h2>
+    </div>
+    <div class="chart-total" *ngIf="items.length">
+      <span class="chart-total__label">Total</span>
+      <strong>{{ total }}</strong>
+    </div>
+  </div>
+
+  <div class="chart-empty" *ngIf="!items.length">
+    <p>No data available yet.</p>
+  </div>
+
+  <div [class]="layoutClass" *ngIf="items.length">
+    <div class="pie-visual">
+      <svg viewBox="0 0 280 280" role="img" [attr.aria-label]="title">
+        <g *ngFor="let slice of slices">
+          <path [attr.d]="slice.path" [attr.fill]="slice.color"></path>
+        </g>
+        <circle cx="140" cy="140" r="56" fill="white" opacity="0.9"></circle>
+        <text x="140" y="134" text-anchor="middle" class="center-count">{{ total }}</text>
+        <text x="140" y="156" text-anchor="middle" class="center-label">{{ centerLabel }}</text>
+      </svg>
+    </div>
+
+    <div class="legend">
+      <div class="legend-row" *ngFor="let item of slices; let i = index">
+        <span class="legend-swatch" [style.background]="item.color"></span>
+        <span class="legend-name">{{ item.label }}</span>
+        <span class="legend-count">{{ item.count }}</span>
+      </div>
+    </div>
+  </div>
+</section>

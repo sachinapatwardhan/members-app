@@ -1,0 +1,61 @@
+<section class="surface-card chart-card">
+  <div class="chart-header">
+    <div>
+      <p class="chart-eyebrow">Basti Comparison</p>
+      <h2>{{ title }}</h2>
+      <p class="chart-subtitle" *ngIf="subtitle">{{ subtitle }}</p>
+    </div>
+  </div>
+
+  <div class="chart-empty" *ngIf="!items.length">
+    <p>No data available yet.</p>
+  </div>
+
+  <div class="chart-stage" *ngIf="items.length">
+    <svg
+      class="bar-chart"
+      [attr.viewBox]="'0 0 ' + chartWidth + ' ' + svgHeight"
+      role="img"
+      [attr.aria-label]="title">
+      <defs>
+        <linearGradient id="bastiBarStroke" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#b45309"></stop>
+          <stop offset="100%" stop-color="#d97706"></stop>
+        </linearGradient>
+      </defs>
+
+      <g class="grid-lines">
+        <line
+          *ngFor="let line of gridLines"
+          [attr.x1]="gridLineX(line)"
+          [attr.x2]="gridLineX(line)"
+          [attr.y1]="padding - 2"
+          [attr.y2]="svgHeight - padding + 4">
+        </line>
+      </g>
+
+      <line class="axis-line" [attr.x1]="barStartX" [attr.x2]="barEndX" [attr.y1]="svgHeight - padding + 4" [attr.y2]="svgHeight - padding + 4"></line>
+      <line class="axis-line" [attr.x1]="barStartX" [attr.x2]="barStartX" [attr.y1]="padding - 2" [attr.y2]="svgHeight - padding + 4"></line>
+
+      <g *ngFor="let item of items; let i = index">
+        <text class="axis-label" [attr.x]="labelAreaWidth" [attr.y]="axisLabel(i)" text-anchor="end">
+          {{ item.label }}
+        </text>
+
+        <rect
+          class="bar"
+          [attr.x]="barStartX"
+          [attr.y]="rowCenter(i) - 12"
+          [attr.width]="barWidth(item.count)"
+          height="24"
+          rx="12"
+          ry="12"
+          [attr.fill]="barColor(i)"></rect>
+
+        <text class="count-label" [attr.x]="countLabelX(item.count)" [attr.y]="axisLabel(i)">
+          {{ item.count }}
+        </text>
+      </g>
+    </svg>
+  </div>
+</section>
