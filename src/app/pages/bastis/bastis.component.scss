@@ -1,0 +1,28 @@
+.page-shell {
+  display: grid;
+  gap: 16px;
+}
+
+.form-card {
+  display: flex;
+  gap: 12px;
+}
+
+.basti-form {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.form-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.table-card {
+  overflow: auto;
+}
+
+.no-data {
+  text-align: center;
+}

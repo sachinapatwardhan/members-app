@@ -2,6 +2,7 @@ import { Timestamp } from '@angular/fire/firestore';
 
 export interface GatNayak {
   id?: string;
+  bastiId?: string;
   name: string;
   contactNo: string;
   basti: string;

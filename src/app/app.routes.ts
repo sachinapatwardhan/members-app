@@ -22,6 +22,11 @@ export const routes: Routes = [
       import('./pages/gat-nayaks/gat-nayaks.component').then((m) => m.GatNayaksComponent)
   },
   {
+    path: 'bastis',
+    canActivate: [adminGuard],
+    loadComponent: () => import('./pages/bastis/bastis.component').then((m) => m.BastisComponent)
+  },
+  {
     path: 'login',
     loadComponent: () => import('./pages/login/login.component').then((m) => m.LoginComponent)
   },

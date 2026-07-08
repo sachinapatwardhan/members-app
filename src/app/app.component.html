@@ -13,6 +13,7 @@
       <nav class="nav-links desktop-only" aria-label="Primary">
         <a mat-button routerLink="/members">Members</a>
         <a mat-button routerLink="/dashboard">Dashboard</a>
+        <a mat-button routerLink="/bastis" *ngIf="isAdmin$ | async">Bastis</a>
         <a mat-button routerLink="/gat-nayaks">Gat Nayaks</a>
         <a mat-button routerLink="/members/new" *ngIf="isAdmin$ | async">Add Member</a>
       </nav>
@@ -56,6 +57,10 @@
   <a mat-menu-item routerLink="/gat-nayaks">
     <mat-icon>badge</mat-icon>
     <span>Gat Nayaks</span>
+  </a>
+  <a mat-menu-item routerLink="/bastis" *ngIf="isAdmin$ | async">
+    <mat-icon>place</mat-icon>
+    <span>Bastis</span>
   </a>
   <a mat-menu-item routerLink="/members/new" *ngIf="isAdmin$ | async">
     <mat-icon>person_add</mat-icon>

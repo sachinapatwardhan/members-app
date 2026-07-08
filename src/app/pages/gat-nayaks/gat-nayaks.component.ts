@@ -11,13 +11,16 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 import { MatPaginator, MatPaginatorModule } from '@angular/material/paginator';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatSelectModule } from '@angular/material/select';
 import { MatSort, MatSortModule } from '@angular/material/sort';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { debounceTime, distinctUntilChanged, firstValueFrom } from 'rxjs';
 import { AuthService } from '../../core/auth/auth.service';
+import { Basti } from '../../models/basti.model';
 import { GatNayak, GatNayakCreateInput } from '../../models/gat-nayak.model';
+import { BastiService } from '../../services/basti.service';
 import { GatNayakService } from '../../services/gat-nayak.service';
 import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog/confirm-dialog.component';
 
@@ -37,6 +40,7 @@ import { ConfirmDialogComponent } from '../../shared/components/confirm-dialog/c
     MatInputModule,
     MatPaginatorModule,
     MatProgressSpinnerModule,
+    MatSelectModule,
     MatSortModule,
     MatSnackBarModule,
     MatTableModule,
@@ -50,6 +54,7 @@ export class GatNayaksComponent implements AfterViewInit {
   private readonly destroyRef = inject(DestroyRef);
   private readonly fb = inject(FormBuilder);
   private readonly gatNayakService = inject(GatNayakService);
+  private readonly bastiService = inject(BastiService);
   private readonly authService = inject(AuthService);
   private readonly dialog = inject(MatDialog);
   private readonly snackBar = inject(MatSnackBar);
@@ -61,6 +66,7 @@ export class GatNayaksComponent implements AfterViewInit {
   readonly searchControl = new FormControl('', { nonNullable: true });
   readonly dataSource = new MatTableDataSource<GatNayak>([]);
   readonly displayedColumns = ['name', 'contactNo', 'basti', 'description', 'actions'];
+  readonly bastis$ = this.bastiService.getBastis();
   visibleItems: GatNayak[] = [];
 
   isLoading = true;
@@ -72,6 +78,7 @@ export class GatNayaksComponent implements AfterViewInit {
   readonly form = this.fb.nonNullable.group({
     name: ['', [Validators.required]],
     contactNo: ['', [Validators.required]],
+    bastiId: ['', [Validators.required]],
     basti: ['', [Validators.required]],
     description: ['']
   });
@@ -172,6 +179,7 @@ export class GatNayaksComponent implements AfterViewInit {
     this.form.reset({
       name: '',
       contactNo: '',
+      bastiId: '',
       basti: '',
       description: ''
     });
@@ -182,19 +190,45 @@ export class GatNayaksComponent implements AfterViewInit {
     this.searchControl.setValue('');
   }
 
-  editItem(item: GatNayak): void {
+  async editItem(item: GatNayak): Promise<void> {
     if (!item.id) {
       return;
     }
 
     this.editingId = item.id;
+    const bastiId = item.bastiId ?? (item.basti ? await this.resolveBastiId(item.basti) : '');
+
     this.form.patchValue({
       name: item.name,
       contactNo: item.contactNo,
+      bastiId,
       basti: item.basti,
       description: item.description ?? ''
     });
     this.formMessage = '';
+  }
+
+  private async resolveBastiId(bastiName: string): Promise<string> {
+    const bastis = await firstValueFrom(this.bastis$);
+    const normalized = bastiName.trim().toLowerCase();
+    const found = bastis.find((b) => b.name.trim().toLowerCase() === normalized);
+    if (found?.id) {
+      return found.id;
+    }
+
+    const newBastiId = await this.bastiService.addBasti({ name: bastiName });
+    return newBastiId;
+  }
+
+  async onBastiChange(bastiId: string | null | undefined): Promise<void> {
+    if (!bastiId) {
+      this.form.controls.basti.setValue('');
+      return;
+    }
+
+    const bastis = await firstValueFrom(this.bastis$);
+    const found = bastis.find((b) => b.id === bastiId);
+    this.form.controls.basti.setValue(found ? found.name : '');
   }
 
   async save(): Promise<void> {

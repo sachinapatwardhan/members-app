@@ -55,6 +55,7 @@ async function main() {
 
   const db = admin.firestore();
   const collectionRef = db.collection('gatNayaks');
+  const bastisCollection = db.collection('bastis');
 
   const existingDocs = await collectionRef.listDocuments();
   if (existingDocs.length > 0) {
@@ -70,13 +71,41 @@ async function main() {
   const writer = db.bulkWriter();
   const now = Date.now();
 
+  // Load existing bastis into a map name -> id
+  const bastisSnapshot = await bastisCollection.get();
+  const bastiMap = new Map();
+  bastisSnapshot.forEach((doc) => {
+    const data = doc.data() || {};
+    const name = normalizeText(data.name || '');
+    if (name) {
+      bastiMap.set(name.toLowerCase(), doc.id);
+    }
+  });
+
   for (const [index, item] of gatNayaks.entries()) {
     const docId = `gatnayak-${String(index + 1).padStart(2, '0')}`;
+
+    const basti = normalizeText(item.basti);
+
+    let bastiId = '';
+    if (basti) {
+      bastiId = bastiMap.get(basti.toLowerCase()) || '';
+      if (!bastiId) {
+        const bastiDocRef = await bastisCollection.add({
+          name: basti,
+          createdOn: admin.firestore.Timestamp.fromDate(new Date(now + index)),
+          updatedOn: admin.firestore.Timestamp.fromDate(new Date(now + index))
+        });
+        bastiId = bastiDocRef.id;
+        bastiMap.set(basti.toLowerCase(), bastiId);
+      }
+    }
 
     writer.set(collectionRef.doc(docId), {
       name: normalizeText(item.name),
       contactNo: normalizeText(item.contactNo),
-      basti: normalizeText(item.basti),
+      basti: basti,
+      bastiId,
       createdOn: admin.firestore.Timestamp.fromDate(new Date(now + index)),
       updatedOn: admin.firestore.Timestamp.fromDate(new Date(now + index))
     });

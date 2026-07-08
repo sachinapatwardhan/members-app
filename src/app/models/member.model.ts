@@ -2,6 +2,7 @@ import { Timestamp } from '@angular/fire/firestore';
 
 export interface Member {
   id?: string;
+  bastiId?: string;
   fullName: string;
   contactNo: string;
   basti: string;

@@ -35,11 +35,16 @@
 
         <mat-form-field appearance="outline">
           <mat-label>Basti / Location</mat-label>
-          <input matInput formControlName="basti">
-          <mat-error *ngIf="form.controls.basti.touched && form.controls.basti.hasError('required')">
+          <mat-select formControlName="bastiId" (selectionChange)="onBastiChange($event.value)">
+            <mat-option value="">Select Basti</mat-option>
+            <mat-option *ngFor="let basti of (bastis$ | async)" [value]="basti.id">{{ basti.name }}</mat-option>
+          </mat-select>
+          <mat-error *ngIf="form.controls.bastiId.touched && form.controls.bastiId.hasError('required')">
             Basti is required.
           </mat-error>
         </mat-form-field>
+
+        <input type="hidden" formControlName="basti">
 
         <mat-form-field appearance="outline">
           <mat-label>Occupation</mat-label>

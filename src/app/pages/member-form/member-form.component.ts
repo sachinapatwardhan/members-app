@@ -11,6 +11,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { BastiService } from '../../services/basti.service';
+import { Basti } from '../../models/basti.model';
 import { MemberService } from '../../services/member.service';
 import { MemberCreateInput } from '../../models/member.model';
 import { GatNayakService } from '../../services/gat-nayak.service';
@@ -39,6 +41,7 @@ export class MemberFormComponent implements OnInit {
   private readonly fb = inject(FormBuilder);
   private readonly memberService = inject(MemberService);
   private readonly gatNayakService = inject(GatNayakService);
+  private readonly bastiService = inject(BastiService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly snackBar = inject(MatSnackBar);
@@ -49,10 +52,12 @@ export class MemberFormComponent implements OnInit {
   errorMessage = '';
   memberId = '';
   readonly gatNayaks = toSignal(this.gatNayakService.getGatNayaks(), { initialValue: [] });
+  readonly bastis$ = this.bastiService.getBastis();
 
   readonly form = this.fb.nonNullable.group({
     fullName: ['', [Validators.required]],
     contactNo: ['', [Validators.required, Validators.pattern(/^\d{10}$/)]],
+    bastiId: ['', [Validators.required]],
     basti: ['', [Validators.required]],
     occupation: ['', [Validators.required]],
     description: [''],
@@ -89,6 +94,7 @@ export class MemberFormComponent implements OnInit {
       this.form.patchValue({
         fullName: member.fullName,
         contactNo: member.contactNo,
+        bastiId: member.bastiId ?? '',
         basti: member.basti,
         occupation: member.occupation,
         description: member.description ?? '',
@@ -101,6 +107,16 @@ export class MemberFormComponent implements OnInit {
     } finally {
       this.isLoading = false;
     }
+  }
+
+  async onBastiChange(bastiId: string | null | undefined): Promise<void> {
+    if (!bastiId) {
+      this.form.controls.basti.setValue('');
+      return;
+    }
+
+    const found = await this.bastiService.getBastiOnce(bastiId);
+    this.form.controls.basti.setValue(found ? found.name : '');
   }
 
   async submit(): Promise<void> {
